@@ -1,0 +1,70 @@
+[hidden] {display:none!important}
+.return {margin-left:auto;padding:.8rem 0}
+.return:hover,.secondary:hover {text-decoration:underline}
+.purchase {padding:clamp(2rem,4vw,4rem) 0}
+.purchase-head h1 {font-size:clamp(2.5rem,5vw,4rem);letter-spacing:-.06em;line-height:1.05}
+.purchase p {line-height:1.55;color:#536576;margin:.9rem 0}
+.columns {display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(2rem,7vw,7rem);align-items:start;margin-top:2rem}
+.progress {display:flex;list-style:none;padding:0;margin:0 0 2rem;border-bottom:1px solid #c1cdca;gap:1.4rem}
+.progress li {padding:.6rem 0;color:#536576}
+.progress [aria-current] {border-bottom:3px solid #45651b;color:#385417;font-weight:650}
+.purchase h2 {font-size:clamp(1.45rem,3vw,2rem);letter-spacing:-.04em}
+.purchase label,.purchase legend {display:block;font-weight:600}
+.purchase label {margin:1.15rem 0 .4rem}
+.purchase input,.purchase select {width:100%;padding:.75rem;border:1px solid #839491;border-radius:6px;color:#172b3b;background:white;font:inherit}
+.purchase :is(input,select):focus-visible {outline:3px solid #1683ac;outline-offset:2px}
+fieldset {border:0;padding:0;margin:1.8rem 0 0}
+.address {display:grid;grid-template-columns:1.4fr 1fr;gap:1rem}
+.buttons {display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem;margin:1.6rem 0}
+.purchase button {cursor:pointer}
+.purchase .primary {border:0}
+.secondary {color:#385417;background:none;border:0;padding:.75rem 0;text-underline-offset:3px;font:inherit;font-weight:600}
+.summary {background:#f1f5f5;padding:clamp(1.3rem,3vw,2.4rem);border-radius:12px}
+.summary img {display:block;width:clamp(5rem,12vw,8rem);margin:0 0 1.5rem}
+.summary dl {margin:1.2rem 0 0}
+.summary dl div {display:flex;justify-content:space-between;gap:1rem;padding:.5rem 0}
+.summary dd {margin:0;font-variant-numeric:tabular-nums}
+.summary .total {border-top:1px solid #bccac8;margin-top:.8rem;padding-top:1rem;font-size:1.2rem;font-weight:650}
+#issue {color:#912f25}
+#delivery,#receipt-details {white-space:pre-line;overflow-wrap:anywhere}
+@media(max-width:700px){.columns{grid-template-columns:1fr;gap:1.2rem}.summary img{float:right;width:4.3rem;margin:0 0 .4rem .5rem}.summary dl{clear:both}.progress{margin-bottom:1.4rem}}
+
+.modules label {
+  display:flex;
+  align-items:flex-start;
+  gap:.8rem;
+  margin:0;
+  padding:.85rem .25rem;
+  border-top:1px solid #b0bdbb;
+  cursor:pointer;
+}
+.modules label:has(:checked) {
+  background:#f2f7ed;
+}
+.modules input {
+  width:1.15rem;
+  height:1.15rem;
+  margin:.15rem 0 0;
+  flex:none;
+  accent-color:#45651b;
+}
+.modules label span span {
+  display:block;
+  margin-top:.35rem;
+  color:#536576;
+  line-height:1.45;
+  font-weight:400;
+}
+.modules label:last-child {border-bottom:1px solid #b0bdbb}
+@media print {
+  body:has(#receipt:not([hidden])) :is(header,.skip,.buttons,.summary img,noscript) {display:none}
+  .purchase {width:100%;padding:0}
+  .columns {display:block;margin-top:1.5rem}
+  .summary {margin-top:1.5rem;padding:1rem 0;border-top:1px solid #839491;background:white;break-inside:avoid}
+  .purchase-head h1 {font-size:2rem}
+  .purchase-head h1::after {content:" — OGP Hub"}
+  #receipt h2 {font-size:1.4rem}
+}
+.progress {gap:clamp(.55rem,2vw,1.4rem);flex-wrap:wrap}
+
+@media(min-width:701px){#billing-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}

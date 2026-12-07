@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Companion app preview | OGP Hub</title><meta name="description" content="Explore the home energy dashboard and battery controls using sample device data.">
+<link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./">Overview</a><a href="hardware.html">Hardware</a><a href="app.html" aria-current="page">App</a><a href="checkout.html">Order</a></div></nav></header>
+<main id="main" tabindex="-1"><section class="hero" id="sample-home"><div class="wrap hero-grid">
+<div class="intro"><h1 id="sample-title">Explore a sample home</h1><p id="scenario-story" aria-live="polite"></p>
+<div class="scenario-picker" role="group" aria-label="Sample energy scenario"><button data-scenario="sun" aria-pressed="true">Sunny afternoon</button><button data-scenario="night" aria-pressed="false">After sunset</button></div></div>
+<figure class="board energy-board" aria-label="Illustrative home energy flow"><figcaption>Sample flow: <span id="flow"></span></figcaption><img class="house" src="assets/house.webp" alt="Home with solar panels and battery storage">
+<div class="metric solar"><small>Solar</small><b id="solar-value"></b></div><div class="metric home"><small>Home use</small><b id="home-value"></b></div>
+<div class="metric grid"><small id="grid-label"></small><b id="grid-value"></b></div><div class="metric battery"><small id="battery-label"></small><b id="battery-value"></b></div></figure>
+</div></section><section id="app" class="app-section"><div class="wrap feature app-grid"><div class="copy intro"><h2>The hub on your phone</h2><p id="screen-intro" hidden></p><div class="switch" role="group" aria-label="App preview views"><button data-view="home" aria-pressed="true">Home</button><button data-view="controls" aria-pressed="false">Battery controls</button></div><p id="description" aria-live="polite">The Home screen brings solar, home, grid and battery readings together. A missing reading is marked with a dash.</p><small>Screens shown with sample device data</small></div><figure class="phone"><img id="screen" src="assets/home-screen.png" alt="Home energy overview in the OGP Hub app"></figure></div></section>
+
+<section class="wrap readings"><h2>Reading your home screen</h2><dl>
+<div><dt>Solar and home</dt><dd>Compare the power your panels generate with the power your home uses. Both readings are shown in kilowatts.</dd></div>
+<div><dt>Grid exchange</dt><dd>The grid label tells you whether electricity is coming into your home or being exported.</dd></div>
+<div><dt>Battery status</dt><dd>When a reading is available, the charge percentage shows how much energy is stored. A dash means the reading is unavailable.</dd></div>
+</dl><a class="order-link" href="checkout.html">Try the demo checkout</a></section></main>
+<footer class="wrap"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><span>Powered by Offgrid Pro</span></footer></body></html>
