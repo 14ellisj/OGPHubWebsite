@@ -29,16 +29,17 @@ fieldset {border:0;padding:0;margin:1.8rem 0 0}
 #delivery,#receipt-details {white-space:pre-line;overflow-wrap:anywhere}
 @media(max-width:700px){.columns{grid-template-columns:1fr;gap:1.2rem}.summary img{float:right;width:4.3rem;margin:0 0 .4rem .5rem}.summary dl{clear:both}.progress{margin-bottom:1.4rem}}
 
-.modules label {
+.modules .field-heading {margin:0;border-top:1px solid #b0bdbb}
+.modules .field-heading label {
+  flex:1;
   display:flex;
   align-items:flex-start;
   gap:.8rem;
   margin:0;
   padding:.85rem .25rem;
-  border-top:1px solid #b0bdbb;
   cursor:pointer;
 }
-.modules label:has(:checked) {
+.modules .field-heading:has(:checked) {
   background:#f2f7ed;
 }
 .modules input {
@@ -55,7 +56,7 @@ fieldset {border:0;padding:0;margin:1.8rem 0 0}
   line-height:1.45;
   font-weight:400;
 }
-.modules label:last-child {border-bottom:1px solid #b0bdbb}
+.modules .field-heading:last-child {border-bottom:1px solid #b0bdbb}
 @media print {
   body:has(#receipt:not([hidden])) :is(header,.skip,.buttons,.summary img,noscript) {display:none}
   .purchase {width:100%;padding:0}
@@ -68,3 +69,49 @@ fieldset {border:0;padding:0;margin:1.8rem 0 0}
 .progress {gap:clamp(.55rem,2vw,1.4rem);flex-wrap:wrap}
 
 @media(min-width:701px){#billing-note{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}}
+#delivery {white-space:pre-line;overflow-wrap:anywhere}
+#payment-error,#storage-warning {color:#912f25}
+#customer-label {overflow-wrap:anywhere}
+.purchase button:disabled {opacity:.65;cursor:default}
+
+.purchase {max-width:1100px}
+.purchase-head h1 {font-weight:600;letter-spacing:-.05em}
+.purchase h2 {line-height:1.15}
+.purchase p {color:var(--muted)}
+.purchase .primary {background:#335c37;color:white}
+.purchase .primary:hover {background:#24482b}
+.purchase .primary:disabled {background:#52685b}
+.purchase :is(input:not([type=checkbox]),select) {
+  min-height:48px;
+  border-radius:7px;
+  border-color:#829993;
+}
+.purchase :is(input:not([type=checkbox]),select):focus-visible {outline:2px solid #325e4e;outline-offset:2px}
+.purchase :is(#payment-error,#storage-warning,#error) {color:#912f25}
+.purchase .progress {gap:clamp(.9rem,3vw,2rem);margin-bottom:1.6rem}
+.purchase .progress li {padding-bottom:.8rem}
+.modules label {line-height:1.4}
+.modules .field-heading {padding-inline:.5rem}
+.modules .field-heading:has(:checked) {background:#eff6e9}
+.summary {border-radius:14px;background:var(--paper)}
+.summary h2 {font-size:1.6rem}
+.summary .total {align-items:baseline;font-size:1.15rem}
+.summary .total dd {font-size:1.55rem;letter-spacing:-.04em}
+.summary dd {font-weight:550}
+.summary img {float:right;width:4.25rem;margin:0 0 .8rem .8rem}
+.summary dl {clear:both}
+.summary dl div {line-height:1.5}
+.summary #renewal {margin-bottom:0}
+@media screen and (min-width:950px){
+  .summary {position:sticky;top:1.5rem}
+}
+@media(max-width:420px){
+  .summary .total {flex-wrap:wrap;gap:.25rem}
+  .purchase .buttons {gap:.4rem 1rem}
+  .buttons .primary {width:100%;justify-content:center}
+}
+@media screen and (min-width:701px) and (max-width:920px){
+  .summary {padding:1.25rem}
+  .summary img {float:none;width:4rem;margin-bottom:1rem}
+  .summary h2 {font-size:1.4rem}
+}

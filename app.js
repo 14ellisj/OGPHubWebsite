@@ -1,3 +1,4 @@
+import { supplierRows } from './octopus-connection.js';
 const views = {
   home: ['Home energy overview in the OGP Hub app', 'The Home screen brings solar, home, grid and battery readings together. A missing reading is marked with a dash.'],
   controls: ['Battery controls in the OGP Hub app', 'The Controls screen shows the active battery action and its remaining time. This example shows a simulated hold at full charge.']
@@ -63,3 +64,28 @@ if (previewQuery.has('modules') || ['core', 'complete'].includes(legacyPackage))
     ? 'Your base software includes home monitoring and scheduling. Selected modules: ' + active.join(' and ') + '.'
     : 'Your base system includes home energy monitoring and scheduling.';
 }
+
+import { signedIn } from './demo-account.js';
+function showHousehold() {
+  if (previewQuery.get('view') !== 'household') return;
+  const person = signedIn();
+  if (!person?.settings) {location.replace('account.html');return;}
+  document.title = person.house + ' | OGP Hub app preview';
+  document.getElementById('sample-title').textContent = person.house;
+  document.body.dataset.displayTheme=person.settings.appearance || 'Light';
+  document.documentElement.dataset.displaySize=person.settings.textSize || 'Default';
+  const panel = document.getElementById('household-settings');
+  const rows = [['Account', person.email],['Network',person.network],['Battery', person.settings.controller+' · '+person.settings.capacity+' kWh'],
+    ['Reserve', person.settings.reserve+'%'],['Preference',person.settings.preset],...supplierRows(person)];
+  const details = document.getElementById('household-details');
+  details.replaceChildren(...rows.map(([label,value])=>{
+    const row=document.createElement('div'),dt=document.createElement('dt'),dd=document.createElement('dd');
+    dt.textContent=label;dd.textContent=value;row.append(dt,dd);return row;
+  }));
+  panel.hidden=false;
+  document.getElementById('app').hidden=true;
+  document.querySelector('.readings > .order-link').hidden=true;
+}
+window.addEventListener('pageshow',showHousehold);
+window.addEventListener('storage', showHousehold);
+showHousehold();

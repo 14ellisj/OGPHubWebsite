@@ -1,0 +1,73 @@
+.account-layout {display:grid;grid-template-columns:minmax(15rem,.82fr) minmax(0,1.18fr);gap:clamp(2rem,7vw,6.5rem);align-items:start;max-width:1100px}
+.installation {background:var(--ink);color:white;border-radius:18px;padding:clamp(1.35rem,3.5vw,3rem)}
+.installation .caption {color:var(--lime);margin:0 0 .8rem;font-weight:650}
+.installation h2 {font-size:clamp(2rem,3.8vw,3.4rem);overflow-wrap:anywhere;line-height:1.04}
+.installation img {display:block;width:min(72%,14rem);height:10rem;object-fit:contain;margin:1.4rem auto}
+.installation ol {padding:0;margin:0;list-style:none}
+.installation li {display:flex;align-items:center;gap:.75rem;color:#c0d0cc;border-top:1px solid #375153;padding:.55rem 0;font-size:.95rem}
+.installation li::before {content:attr(data-step);border:1px solid #69827f;border-radius:50%;width:1.5rem;height:1.5rem;display:grid;place-items:center;font-size:.8rem}
+.installation [aria-current=step] {color:var(--lime);font-weight:650}
+.installation [aria-current=step]::before {background:var(--lime);border-color:var(--lime);color:var(--ink)}
+.account-body {min-width:0;max-width:35rem}
+.account-body h1 {font-size:clamp(2.45rem,4vw,4rem);line-height:1.04;letter-spacing:-.055em;margin-bottom:1rem}
+.account-body .demo-note {font-size:.9rem;margin-top:0;line-height:1.45}
+.account-body fieldset {margin:1rem 0;padding:1rem 0;border-top:1px solid #cad5d2}
+.account-body legend {padding-right:.75rem}
+.printed {display:grid;gap:.4rem;background:#f0f5f1;border-radius:9px;padding:1rem}
+.printed span {color:#536576;font-size:.875rem}
+.printed strong {font-family:ui-monospace,monospace;letter-spacing:.045em}
+.field-pair {display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.account-tools {display:flex;gap:1rem;margin-top:2rem}
+.account-tools button {background:transparent;border:0;border-bottom:1px solid #aabcb4;color:#43584d;padding:.4rem 0}
+#error {color:#9b382e}
+#summary {display:grid;grid-template-columns:auto 1fr;gap:.75rem 1rem;border-block:1px solid #cbd6d3;padding:1.1rem 0}
+#summary dd {margin:0;text-align:right;overflow-wrap:anywhere}
+@media(max-width:700px){.account-layout{display:flex;flex-direction:column;gap:1.5rem}.account-body,.installation{width:100%;max-width:none}.installation{padding:1rem 1.2rem}.installation h2,.installation img,.installation li:not([aria-current=step]){display:none}.installation li{border:0;padding:0}.installation .caption{margin:0 0 .4rem}}
+.account-body .wizard-kicker {color:#426248;font-weight:650;margin-bottom:.45rem}
+.wizard-fields {display:grid;gap:.3rem}
+.wizard-fields .switch-row .field-heading {border-bottom:1px solid #d4ded9;margin:0;padding:.25rem 0}
+.switch-row .field-heading label {flex:1;display:flex;align-items:center;gap:.8rem;cursor:pointer}
+.switch-row input[type=checkbox] {width:1.2rem;height:1.2rem;accent-color:#45651b;flex:none}
+.wizard-fields > .secondary {justify-self:start;margin:.5rem 0}
+.display-sample {border-radius:10px;padding:1.4rem;background:#f0f5f1;font-weight:650;margin-top:.7rem}
+.display-sample[data-theme=Dark] {color:#edf5ef;background:#172e31}
+.display-sample[data-size=Small] {font-size:.86rem}
+.display-sample[data-size=Large] {font-size:1.3rem}
+.setup-review {margin:.5rem 0;display:grid;grid-template-columns:1fr 1fr;gap:.6rem .9rem}
+.setup-review dd {text-align:right;margin:0;font-weight:600}
+.step-heading {display:flex;align-items:flex-start;gap:.25rem}
+.step-heading h1 {min-width:0;overflow-wrap:anywhere}
+.step-heading button.field-info {margin-top:calc((clamp(2.45rem,4vw,4rem) * 1.04 - 44px) / 2)}
+#commission progress {
+  display:block;
+  width:100%;
+  height:.45rem;
+  margin-bottom:1.25rem;
+  accent-color:#45651b;
+}
+.edit-section {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:1rem;
+  margin-bottom:1rem;
+}
+.wizard-fields,.wizard-field,.setup-review,.edit-section {min-width:0}
+.setup-review {grid-template-columns: minmax(0,1fr) minmax(0,1.2fr)}
+.setup-review dt,.setup-review dd {overflow-wrap:anywhere;padding-block:.35rem}
+#summary {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}
+@media(max-width:440px){
+  .edit-section {grid-template-columns:1fr;gap:.15rem}
+  .edit-section button {justify-self:start}
+}
+
+.installation .caption {color:var(--lime)}
+.installation li::before {flex:none}
+.installation h2 {letter-spacing:-.045em}
+.account-body h1 {font-weight:600}
+.account-body .demo-note {padding-bottom:1rem;border-bottom:1px solid var(--line);margin-bottom:1.5rem}
+.account-tools {flex-wrap:wrap}
+.account-tools button {min-height:44px}
+@media screen and (min-width:950px) and (min-height:800px){
+  .installation {position:sticky;top:1.5rem}
+}
