@@ -3,27 +3,30 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Your account | OGP Hub</title>
-<link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="checkout.css"><link rel="stylesheet" href="account.css">
-<script type="module" src="account.js"></script>
+<link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="checkout.css?v=4"><link rel="stylesheet" href="account.css?v=4">
+<script type="module" src="account.js?v=cloud1"></script>
 </head>
 <body><a class="skip" href="#main">Skip to account</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./">Overview</a><a href="hardware.html">Hardware</a><a href="app.html">App</a><a href="checkout.html">Pricing</a></div><a class="account-link" href="account.html" aria-current="page">Demo account</a></nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./">Overview</a><a href="hardware.html">Hardware</a><a href="app.html">App</a><a href="checkout.html">Pricing</a></div><a class="account-link" href="account.html" aria-current="page">Account</a></nav></header>
 <main id="main" class="wrap purchase account-layout">
 <aside class="installation"><p class="caption">Customer demo</p><h2 id="side-title">Your home energy system</h2>
 <img src="assets/hub.webp" alt="OGP Hub enclosure">
 <ol id="progress" aria-label="Setup progress"><li>Account</li><li>Order your hub</li><li>Claim your hub</li><li>Connect to your network</li><li>Set up your energy system</li><li>View your home</li></ol></aside>
 <div class="account-body"><noscript>Enable JavaScript to try the customer demo.</noscript>
-<p class="demo-note">Use fictional details. This demo saves your progress in this browser. Restart demo clears the saved account.</p>
-<section id="register" hidden><h1>Create your demo account</h1><p>Use this account to order your hub and set up your home.</p>
-<form><label for="name">Full name</label><input id="name" maxlength="80" autocomplete="off" required>
-<label for="email">Email address</label><input id="email" type="email" maxlength="150" autocomplete="off" required>
-<label for="new-password">Demo password</label><input id="new-password" type="password" autocomplete="off" required aria-describedby="password-hint">
-<p id="password-hint">Use the walkthrough password <strong>SolarHouse26</strong>.</p>
-<div class="buttons"><button class="primary">Create account</button><button class="secondary" type="button" id="sample-profile">Use sample details</button></div></form></section>
-<section id="login" hidden><h1>Welcome back</h1><p id="login-copy">Use your fictional demo account to resume setup.</p>
-<form><label for="login-email">Email address</label><input id="login-email" type="email" required autocomplete="off">
-<label for="password">Demo password</label><input id="password" type="password" required autocomplete="off"><p>Walkthrough password <strong>SolarHouse26</strong></p>
-<div class="buttons"><button class="primary">Sign in</button></div></form></section>
+<p class="demo-note">Your account is managed by WattSwap. Orders and installation settings in this walkthrough are simulated and saved in this browser.</p>
+<section id="register" hidden><h1>Create your account</h1>
+<form><label for="name">Full name</label><input id="name" maxlength="100" autocomplete="name" required>
+<label for="email">Email address</label><input id="email" type="email" required autocomplete="email">
+<label for="new-password">Password</label><input id="new-password" type="password" minlength="8" maxlength="256" autocomplete="new-password" required aria-describedby="password-hint">
+<p id="password-hint">Use at least 8 characters.</p>
+<div class="buttons"><button class="primary">Create account</button><button class="secondary" type="button" data-screen="login">Sign in instead</button></div></form></section>
+<section id="login" hidden><h1>Welcome back</h1><form>
+<label for="login-email">Email address</label><input id="login-email" type="email" required autocomplete="username">
+<label for="password">Password</label><input id="password" type="password" required autocomplete="current-password">
+<div class="buttons"><button class="primary">Sign in</button><button class="secondary" type="button" data-screen="register">Create an account</button></div></form></section>
+<section id="pending" hidden><h1>Verify your email</h1><p id="pending-copy"></p>
+<div class="buttons"><button class="primary" id="resend">Resend verification link</button><button class="secondary" data-screen="login">Return to sign in</button></div>
+<p id="resend-status" role="status"></p></section>
 <section id="shop" hidden><h1>Your account is ready</h1><p>Choose your hub and subscription to continue.</p><a class="primary" href="checkout.html">Choose your system</a></section>
 <section id="claim" hidden><h1>Claim your hub</h1><p>Enter the code printed on the side of your hub. You can claim it before switching it on.</p>
 <div class="printed"><span>Your demo box label</span><strong id="printed-code"></strong></div>
@@ -31,12 +34,8 @@
 <label for="house-name">Installation name</label><input id="house-name" maxlength="60" placeholder="e.g. Willow House" required>
 <div class="buttons"><button class="primary">Claim hub</button><button class="secondary" type="button" id="fill-code">Use box label</button></div></form></section>
 <section id="commission" hidden aria-label="Installation setup"><h1>Set up your home</h1></section>
-<section id="ready" hidden><h1>Your home is ready</h1><p id="ready-home"></p><dl id="summary"></dl>
-<div class="buttons"><button class="secondary" type="button" id="review-settings">Review setup</button><a class="secondary" href="checkout.html">View receipt</a><button class="secondary" type="button" id="check-supplier">Check Octopus connection</button><a class="primary" href="account.html?view=app">Sign into the app preview</a></div></section>
-<section id="app-login" hidden><h1>Sign into the app</h1><p>Use the same account to see your configured home in this read-only app preview.</p><form>
-<label for="app-email">Email address</label><input id="app-email" type="email" required autocomplete="off">
-<label for="app-password">Demo password</label><input id="app-password" type="password" required autocomplete="off"><p>Walkthrough password <strong>SolarHouse26</strong></p>
-<div class="buttons"><button class="primary">Open my dashboard</button></div></form></section>
+<section id="ready" hidden><h1>Your home is ready</h1><p id="ready-home"></p><a class="primary" href="account.html?view=app">Open the app preview</a><dl id="summary"></dl>
+<div class="buttons"><button class="secondary" type="button" id="review-settings">Review setup</button><a class="secondary" href="checkout.html">View receipt</a><button class="secondary" type="button" id="check-supplier">Check Octopus connection</button></div></section>
 <p id="error" role="alert" hidden></p>
 <div class="account-tools"><button id="logout" hidden>Sign out</button><button id="restart" hidden>Restart demo</button></div></div></main>
 <footer class="wrap"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><a href="index.html#questions">Questions</a><span>Powered by Offgrid Pro</span></footer>

@@ -1,9 +1,10 @@
 import { allowSupplierCheck, supplierRows } from './octopus-connection.js';
-import { mountCommissioning } from './commissioning.js';
+import { mountCommissioning } from './commissioning.js?v=cloud1';
 import { explainField } from './field-help.js';
-import { demoPassword, printed, profile, randomCode, reset, save, signedIn, signIn, signOut } from './demo-account.js';
+import { printed, reset, save, signedIn } from './demo-account.js?v=cloud1';
+import { request, startSession, logout, restoreSession } from './cloud-auth.js';
 const get = id => document.getElementById(id);
-const stages = {register:0, login:0, shop:1, claim:2, commission:4, ready:5, 'app-login':5};
+const stages = {register:0, login:0, shop:1, claim:2, commission:4, ready:5, pending:0};
 const query = new URLSearchParams(location.search);
 function error(message) {
   get('error').textContent = message;
@@ -18,7 +19,7 @@ function show(screen, focus = true) {
   }
   error('');
   get('logout').hidden = !signedIn();
-  get('restart').hidden = !profile();
+  get('restart').hidden = !signedIn()?.order;
   if (screen === 'login' || screen === 'register') {
     get('side-title').textContent = 'Your home energy system';
   }
@@ -29,9 +30,7 @@ function show(screen, focus = true) {
 function render(focus = true) {
   const p = signedIn();
   if (!p) {
-    const existing = profile();
-    if (existing) get('login-email').value = existing.email;
-    show(existing ? 'login' : 'register',focus);
+    show(query.get('screen') === 'login' ? 'login' : 'register',focus);
     return;
   }
   get('side-title').textContent = p.house || 'Your home energy system';
@@ -42,7 +41,7 @@ function render(focus = true) {
     mountCommissioning(p,()=>render(),focus);
     return;
   }
-  if (query.get('view') === 'app') {get('app-email').value=p.email;show('app-login',focus);return;}
+  if (query.get('view') === 'app') {location.replace('app.html?view=household');return;}
   get('ready-home').textContent = p.house + ' is linked to your account.';
   const moduleNames = {battery: 'Battery controls', ev: 'EV charger controls'};
   const selected = (p.order.modules || []).map(key => moduleNames[key] || key);
@@ -54,31 +53,64 @@ function render(focus = true) {
   show('ready',focus);
 }
 function onSubmit(screen, submit) {
-  get(screen).querySelector('form').addEventListener('submit',event=>{
+  get(screen).querySelector('form').addEventListener('submit',async event=>{
     event.preventDefault();error('');
-    try {submit();} catch {error('The demo could not save your progress. Allow browser storage and try again.');}
+    const button = event.target.querySelector('.primary');
+    if (button.disabled) return;
+    button.disabled = true;
+    try { await submit(); }
+    catch (failure) { error(failure.message || 'Please try again.'); }
+    finally { button.disabled = false; }
   });
 }
 function afterAuth() {
-  if (query.get('next')==='order' && !signedIn().order) location.assign('checkout.html' + (query.has('modules') ? '?modules=' + encodeURIComponent(query.get('modules')) : ''));
+  if (query.get('next')==='order' && !signedIn().order) location.assign('checkout.html?step=delivery&modules=' + encodeURIComponent(query.get('modules') || ''));
   else render();
 }
-get('sample-profile').onclick = ()=>{
-  get('name').value='Sarah Stretton';get('email').value='sarah@example.com';get('new-password').value=demoPassword;
-};
-onSubmit('register',()=>{
-  if (profile()) {render();return;}
-  if (!get('name').value.trim()) {error('Enter a name for your demo account.');return;}
-  if (get('new-password').value!==demoPassword) {error('Use the walkthrough password SolarHouse26.');return;}
-  const p={id:randomCode(),name:get('name').value.trim(),email:get('email').value.trim().toLowerCase()};
-  save(p);signIn(p);get('new-password').value='';afterAuth();
-});
-function matches(email,password) {
-  return profile()?.email === get(email).value.trim().toLowerCase() && get(password).value===demoPassword;
+let pendingEmail;
+function pending(email) {
+  pendingEmail = email;
+  get('login-email').value = email;
+  get('pending-copy').textContent = 'Open the verification link for ' + email + ' to finish creating your account.';
+  if (['localhost', '127.0.0.1'].includes(location.hostname)) {
+    get('pending-copy').textContent += ' In this local demo, the link is written to the backend console.';
+  }
+  get('resend-status').textContent = '';
+  show('pending');
 }
-onSubmit('login',()=>{
-  if (!matches('login-email','password')) {error('Use your demo email and the walkthrough password.');return;}
-  signIn(profile());get('password').value='';afterAuth();
+for (const button of document.querySelectorAll('[data-screen]')) {
+  button.onclick = () => show(button.dataset.screen);
+}
+get('resend').onclick = async event => {
+  const button = event.currentTarget;
+  button.disabled = true;
+  error('');
+  try {
+    await request('resend-verification', {email: pendingEmail});
+    get('resend-status').textContent = 'A new verification link was requested.';
+  } catch (failure) { error(failure.message); }
+  finally { button.disabled = false; }
+};
+onSubmit('register', async () => {
+  const email = get('email').value.trim();
+  await request('register', {display_name: get('name').value.trim(), email, password: get('new-password').value});
+  get('new-password').value = '';
+  if (query.get('next') === 'order') {
+    localStorage.setItem('ogp.checkout.pending.' + email.toLowerCase(), query.get('modules') || '');
+  }
+  pending(email);
+});
+onSubmit('login', async () => {
+  const email = get('login-email').value.trim();
+  try {
+    const tokens = await request('login', {email, password: get('password').value});
+    await startSession(tokens);
+  } catch (failure) {
+    if (failure.code !== 'email_unverified') throw failure;
+    pending(email);
+    return;
+  } finally { get('password').value = ''; }
+  afterAuth();
 });
 get('fill-code').onclick=()=>{get('code').value=printed(signedIn().order.code);if (!get('house-name').value)get('house-name').value='Willow House';};
 onSubmit('claim',()=>{
@@ -96,33 +128,32 @@ get('review-settings').onclick=()=>{
   const p=signedIn();
   p.commission={step:0};save(p);render();
 };
-onSubmit('app-login',()=>{
-  if(!matches('app-email','app-password')) {error('Use your demo account email and the walkthrough password.');return;}
-  get('app-password').value='';location.assign('app.html?view=household');
-});
-get('logout').onclick=()=>{signOut();location.replace('account.html');};
-get('restart').onclick=()=>{if(confirm('Clear this browser’s demo account and start again?')) {reset();location.replace('account.html');}};
+get('logout').onclick = async () => {
+  try { await logout(); }
+  finally { location.replace('account.html?screen=login'); }
+};
+get('restart').onclick = () => {
+  if (confirm('Clear the simulated order and setup for this account on this browser?')) {
+    reset(); location.replace('account.html');
+  }
+};
 const explanations={
-  name:'Use the household contact name. Setup uses this as the default customer name. Use sample details fills in Sarah Stretton.',
-  email:'This email identifies your demo account when you return to claim the hub or open the app preview.',
-  'new-password':'Use SolarHouse26 for this fictional account. The website will use the same walkthrough password when you return.',
-  'login-email':'Use the email entered at registration so the website can find your order.',
-  password:'Use the walkthrough password SolarHouse26 to return to the saved demo household.',
   code:'The unique 16-character label links this box to your order. Use box label fills in the demo code.',
   'house-name':'Choose a name you will recognise in the app. Use box label suggests Willow House.',
-  'app-email':'This is the same account used to claim your hub. The demo fills in its email.',
-  'app-password':'Use SolarHouse26 to open the read-only dashboard for this home.'
+
 };
 for (const [id,why] of Object.entries(explanations)) explainField(get(id),why);
-function restoreAccount() {
+async function restoreAccount() {
   try {
+    await restoreSession();
     render(false);
   } catch (failure) {
-    if (!(failure instanceof DOMException || failure instanceof SyntaxError)) throw failure;
-    error('Your demo could not open. Check browser storage or restart the demo to clear its saved details.');
-    get('restart').hidden = false;
+    show('login', false);
+    error(failure.message);
   }
 }
-window.addEventListener('pageshow', restoreAccount);
-window.addEventListener('storage', restoreAccount);
+window.addEventListener('pageshow', event => { if (event.persisted) restoreAccount(); });
+window.addEventListener('storage', event => {
+  if (event.key === null || event.key?.startsWith('ogp.website.household.v2.')) restoreAccount();
+});
 restoreAccount();

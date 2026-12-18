@@ -1,5 +1,5 @@
 import { allowSupplierCheck, showOctopusForm } from './octopus-connection.js';
-import { save } from './demo-account.js';
+import { save } from './demo-account.js?v=cloud1';
 import { infoButton } from './field-help.js';
 
 const features = [
@@ -23,7 +23,7 @@ const exportFields = [
 const demoAddress = '192.168.1.50';
 const serial = 'DEMO-VICTRON-001';
 const steps = [
-  ['Network','Connect your hub','Use Wi-Fi or plug an Ethernet cable into the Raspberry Pi and your router.'],
+  ['Network','Connect your hub','Choose how the hub connects to your router. The sample Wi-Fi details are filled in.'],
   ['Providers','Your energy connections','The demo home uses Octopus Energy and a Victron inverter.'],
   ['Features','Choose your features','Select the features you want to use in this demo home.'],
   ['Find system','Find your Victron','Select the sample GX system or try the manual address option. Discovery is simulated.'],
@@ -95,6 +95,12 @@ export function mountCommissioning(p,complete,focus=true) {
     progress.forEach(li=>li.removeAttribute('aria-current'));
     progress[step===0?3:4].setAttribute('aria-current','step');
     document.title=title+' | OGP Hub';
+    let fieldGroup = fields;
+    function groupFields(title) {
+      fieldGroup = el('fieldset');
+      fieldGroup.append(el('legend', title));
+      fields.append(fieldGroup);
+    }
     function field(key,title,help,options={}) {
       const box=el('div');box.className='wizard-field';
       const head=el('div');head.className='field-heading';
@@ -126,7 +132,7 @@ export function mountCommissioning(p,complete,focus=true) {
         if (model===values) persist();
         if(options.change) options.change(input);
       });
-      fields.append(box);
+      fieldGroup.append(box);
       return input;
     }
     function action(container,text,fn) {
@@ -186,15 +192,19 @@ export function mountCommissioning(p,complete,focus=true) {
       action(fields,'Restore export defaults',()=>{for(const [key,,value] of exportFields) values[key]=value;persist();render(false);});
     }
     if (step===6) {
+      groupFields('Household');
       field('systemName','System name','This identifies the system in the app. The name you gave the hub is filled in.');
       field('customer','Customer name','The household contact for this installation. We have used the name on your demo account.');
       field('location','Location name','Describe where the equipment is installed so it is easy to recognise. Main house is the example.');
       field('site','Site name','Use a short site label to distinguish installations. Home is the starting label.');
+      groupFields('Battery and grid limits');
       field('capacity','Battery capacity (kWh)','Used to plan how much energy the battery can hold. 13.5 kWh is the sample battery’s capacity. Check the battery specification for a real home.',{type:'number',min:0.01,step:'any'});
       field('importWatts','Maximum import (W)','The sample installation supports 3,000 W. The real limit depends on your equipment and supply. Confirm it with your installer. Zero means import is unsupported.',{type:'number',min:0});
       field('exportWatts','Maximum export (W)','The sample installation permits 3,000 W. For a real home use the permitted site and inverter limit confirmed by your installer. Zero means export is unsupported.',{type:'number',min:0});
+      groupFields('Controller connection');
       field('mqttBrokerUrl','MQTT broker address','The hub uses this local address to receive system readings. It starts with the address found during discovery.');
       field('mqttBrokerPort','MQTT broker port','The communications port supplied by discovery. The original wizard uses 1883 when discovery supplies no port.',{type:'number',min:1,max:65535});
+      fieldGroup = fields;
       field('preset','Energy preference','Choose the emphasis for the demo household summary. The individual reserve and feature choices stay as entered.',{choices:['Use solar at home first','Keep a backup reserve','Optimise for tariff']});
     }
     if(step===8) {

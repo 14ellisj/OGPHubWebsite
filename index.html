@@ -4,16 +4,40 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>OGP Hub | Home energy by Offgrid Pro</title>
 <meta name="description" content="Meet the OGP Hub and its companion app. Follow solar generation, home consumption, battery storage and grid exchange in one view.">
-<link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css"><script defer src="film.js"></script>
+<link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css?v=5"><script type="module" src="energy-demo.js"></script><script defer src="film.js"></script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./" aria-current="page">Overview</a><a href="hardware.html">Hardware</a><a href="app.html">App</a><a href="checkout.html">Pricing</a></div><a class="account-link" href="account.html">Demo account</a></nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./" aria-current="page">Overview</a><a href="hardware.html">Hardware</a><a href="app.html">App</a><a href="checkout.html">Pricing</a></div><a class="account-link" href="account.html">Account</a></nav></header>
 <main id="main" tabindex="-1">
-<section id="overview" class="hero"><div class="wrap hero-grid">
-<div class="intro"><h1>Where does your <span>solar power</span> go?</h1><p>See what your panels generate, how much your home uses and where the rest goes with OGP Hub.</p><div class="actions"><a class="primary" href="checkout.html">Build your system</a><button class="film" id="watch">Watch the film</button></div></div>
-<figure class="board" aria-label="Example home energy readings"><figcaption>Sample home readings</figcaption><img class="house" src="assets/house.webp" alt="Illustrated home with rooftop solar, an electric car and a home battery">
-<div class="metric solar"><small>Solar</small><b>5.2 <span>kW</span></b></div><div class="metric home"><small>Home</small><b>1.4 <span>kW</span></b></div>
-<div class="metric grid"><small>Grid export</small><b>1.8 <span>kW</span></b></div><div class="metric battery"><small>Battery</small><b>74<span>%</span></b></div></figure>
+<section id="overview" class="showcase">
+  <div class="wrap showcase-grid">
+    <div class="showcase-copy">
+      <h1>Home energy.<br><em>Connected.</em></h1>
+      <p>See what your solar panels produce, where your power goes, and when your battery takes over. All with OGP Hub.</p>
+      <div class="actions"><a class="primary" href="checkout.html">Build your system <span aria-hidden="true">→</span></a><button class="film" id="watch">Watch the film</button></div>
+    </div>
+    <figure class="hub-stage">
+      <div class="orbit-field" aria-hidden="true"></div>
+      <img src="assets/hub.webp" width="665" height="682" fetchpriority="high" alt="OGP Hub enclosure with its front power mark and side pairing label">
+    <figcaption>OGP Hub <span>Home energy controller</span></figcaption>
+    </figure>
+  </div>
+</section>
+<section class="hero" id="sample-home"><div class="wrap hero-grid">
+<div class="intro"><h2>Where does your solar power go?</h2><p id="scenario-story" aria-live="polite">Solar covers the home’s demand. The remaining power charges the battery and feeds into the grid.</p>
+<div class="scenario-picker" role="group" aria-label="Sample energy scenario"><button data-scenario="sun" aria-pressed="true">Sunny afternoon</button><button data-scenario="night" aria-pressed="false">After sunset</button></div><a class="demo-link" href="app.html">Explore the companion app <span aria-hidden="true">→</span></a></div>
+<figure class="energy-board">
+  <div class="energy-scene">
+    <img src="assets/house.webp" width="1500" height="936" alt="Illustrated home with rooftop solar panels, battery storage and an electric car">
+  </div>
+  <figcaption id="flow">Roof → Home, battery and grid</figcaption>
+  <dl class="energy-meters">
+    <div><dt>Solar</dt><dd id="solar-value">5.2 kW</dd></div>
+    <div><dt>Home use</dt><dd id="home-value">1.4 kW</dd></div>
+    <div><dt id="grid-label">Grid export</dt><dd id="grid-value">1.8 kW</dd></div>
+    <div><dt id="battery-label">Battery charging</dt><dd id="battery-value">2.0 kW</dd></div>
+  </dl>
+</figure>
 </div></section>
 <section class="wrap directory" aria-labelledby="explore"><h2 id="explore">The hub and the app</h2>
 <a id="hardware" href="hardware.html"><img src="assets/hub.webp" alt=""><span><strong>Connecting the hub</strong><span>See how to connect the box to your home network.</span><u>Explore hardware</u></span></a>
@@ -29,8 +53,8 @@
   <h2>Before you start</h2>
   <details><summary>Can I order a hub today?</summary><p>You can try the full process with a demo order. The preview uses example prices and simulated payments. Orders stay in your browser and no hardware is dispatched.</p></details>
   <details><summary>What equipment does the demo use?</summary><p>The sample home uses a Victron inverter, battery storage and an Octopus Energy tariff. You can explore the setup without connecting any equipment.</p></details>
-  <details><summary>What happens to my demo details?</summary><p>Use fictional details. This browser stores your demo profile, delivery address, order and setup choices. Signing out keeps your progress. Choose Restart demo on the account page to remove the saved walkthrough from this browser.</p></details>
-  <details><summary>How do I try the setup?</summary><p>Create a demo account, choose a system and complete the simulated checkout. Use the demo box label to claim your hub and follow the setup steps.</p><a class="order-link" href="account.html">Try the customer demo</a></details>
+  <details><summary>What happens to my demo details?</summary><p>The account service stores your sign-in details. Your simulated order and setup choices stay in this browser. Restart demo clears those choices.</p></details>
+  <details><summary>How do I try the setup?</summary><p>Create an account, choose a system and complete the simulated checkout. Use the demo box label to claim your hub and follow the setup steps.</p><a class="order-link" href="account.html">Try the customer demo</a></details>
 </section></main><footer class="wrap"><a class="brand" href="#overview"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><a href="index.html#questions">Questions</a><span>Powered by Offgrid Pro</span></footer>
 <dialog id="movie" aria-labelledby="movie-title"><div class="dialog-head"><h2 id="movie-title">OGP Hub product film</h2><button id="close" aria-label="Close film">Close</button></div><video controls playsinline preload="none" src="assets/product-film.mp4"></video><p id="film-error" role="status" hidden>The film couldn’t load. Close this window and select Watch the film to try again.</p></dialog>
 </body></html>

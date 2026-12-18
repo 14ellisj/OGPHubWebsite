@@ -71,3 +71,14 @@
 @media screen and (min-width:950px) and (min-height:800px){
   .installation {position:sticky;top:1.5rem}
 }
+
+.installation {background: radial-gradient(ellipse at 72% 23%, #334d50, transparent 64%), var(--ink)}
+.installation img {filter: drop-shadow(0 12px 12px #101f18aa)}
+.account-body {background: #ffffff; border: 1px solid var(--line); border-radius: 12px; padding: clamp(1rem,2.4vw,2rem)}
+.account-layout {gap: clamp(1.5rem,4vw,4rem)}
+
+.wizard-fields fieldset {min-width: 0; margin: .9rem 0 0; padding: .25rem 0 .55rem}
+.wizard-fields legend {color: var(--muted); font: 600 .8rem/1.4 ui-monospace, monospace}
+#ready > .primary {margin: .35rem 0 .85rem}
+.setup-review {row-gap: 0}
+.setup-review :is(dt, dd) {padding-block: .65rem; border-bottom: 1px solid var(--line)}

@@ -1,5 +1,6 @@
+import { restoreSession } from './cloud-auth.js';
 import { explainField } from './field-help.js';
-import { printed, randomCode, save, signedIn, signOut } from './demo-account.js';
+import { printed, randomCode, save, signedIn } from './demo-account.js?v=cloud1';
 let customer;
 const get = id => document.getElementById(id);
 const stages = ['compare', 'order', 'payment', 'receipt'];
@@ -25,7 +26,7 @@ function updateSummary() {
   get('subscription').textContent = money(softwarePence);
   get('total').textContent = total;
   get('pay').textContent = 'Pay ' + total + ' in demo';
-  get('compare').querySelector('.primary').textContent = customer ? 'Continue to delivery' : 'Continue to demo account';
+  get('compare').querySelector('.primary').textContent = customer ? 'Continue to delivery' : 'Continue to account';
   get('renewal').textContent = 'Then ' + monthly + ' per month for your selected software.';
   get('billing-note').textContent = total + ' demo total, including your first month. Then ' + monthly + ' per month.';
 
@@ -99,26 +100,28 @@ function receipt(person) {
   const order=person.order;
   for (const input of document.querySelectorAll('[name="module"]')) input.checked=order.modules.includes(input.value);
   document.querySelector('.purchase-head h1').textContent = 'Your demo receipt';
+  document.querySelector('.purchase-head p').hidden = true;
   get('arrived').hidden = Boolean(person.house);
   get('reference').textContent='Order reference '+order.reference;
   get('receipt-details').textContent=order.delivery;
-  get('box-label').textContent='Your demo box will show claim code '+printed(order.code)+'.';
+  get('box-label').textContent=printed(order.code);
   show('receipt');
 }
 get('print').addEventListener('click', () => window.print());
-get('arrived').onclick=()=>{signOut();location.assign('account.html');};
+get('arrived').onclick = () => location.assign('account.html');
 const requested = new URLSearchParams(location.search).get('modules');
 if (requested !== null) {
   const selected = new Set(requested.split(','));
   for (const input of document.querySelectorAll('[name="module"]')) input.checked = selected.has(input.value);
 }
-function resumeCheckout() {
+async function resumeCheckout() {
   const previousId = customer?.id;
   customer = null;
   try {
+    await restoreSession();
     customer = signedIn();
-  } catch {
-    get('storage-warning').textContent = 'Pricing is available. Enable browser storage to use a demo account.';
+  } catch (failure) {
+    get('storage-warning').textContent = failure.message;
     get('storage-warning').hidden = false;
     get('compare').querySelector('.primary').disabled = true;
   }
@@ -128,12 +131,12 @@ function resumeCheckout() {
   }
   get('customer-label').textContent = customer ? 'Ordering as ' + customer.name + ' (' + customer.email + ')' : '';
   if (customer?.order) receipt(customer);
-  else show('compare', false);
+  else show(customer && new URLSearchParams(location.search).get('step') === 'delivery' ? 'order' : 'compare', false);
   get('journey').hidden = false;
 }
-window.addEventListener('pageshow', resumeCheckout);
+window.addEventListener('pageshow', event => { if (event.persisted) resumeCheckout(); });
 window.addEventListener('storage', event => {
-  if (event.key === null || event.key === 'ogp.website.walkthrough.v1') resumeCheckout();
+  if (event.key === null || event.key === 'ogp.website.household.v2.' + customer?.id) resumeCheckout();
 });
 resumeCheckout();
 

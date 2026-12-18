@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title>OGP Hub pricing | OGP Hub demo</title>
-  <link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="checkout.css">
-  <script type="module" src="checkout.js"></script>
+  <link rel="icon" href="assets/offgrid-power.png"><link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="checkout.css?v=4">
+  <script type="module" src="checkout.js?v=cloud1"></script>
 </head>
 <body>
 <a class="skip" href="#checkout">Skip to checkout</a>
-<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./">Overview</a><a href="hardware.html">Hardware</a><a href="app.html">App</a><a href="checkout.html" aria-current="page">Pricing</a></div><a class="account-link" href="account.html">Demo account</a></nav></header>
+<header><nav class="wrap" aria-label="Main navigation"><a class="brand" href="./"><img src="assets/offgrid-power.png" alt="">OGP Hub</a><div class="links"><a href="./">Overview</a><a href="hardware.html">Hardware</a><a href="app.html">App</a><a href="checkout.html" aria-current="page">Pricing</a></div><a class="account-link" href="account.html">Account</a></nav></header>
 <main id="checkout" class="wrap purchase" tabindex="-1">
-  <div class="purchase-head"><h1>OGP Hub pricing</h1><p>Check the cost before signing up. This walkthrough uses fictional details and simulates payment and delivery.</p></div>
+  <div class="purchase-head"><h1>OGP Hub pricing</h1><p>Configure your hub and review the cost. Use fictional delivery details and a simulated payment.</p></div>
   <noscript>The hub costs £499 plus £29.99 per month for software. Optional modules cost £2.99 each per month. Enable JavaScript to configure your demo system.</noscript>
   <div class="columns" id="journey" hidden>
     <section class="steps" aria-label="Checkout">
@@ -40,7 +40,7 @@
         <button class="secondary" type="button" data-back="order">Edit delivery</button>
         <button class="secondary" type="button" data-back="compare">Edit system</button></div>
       </form>
-      <section id="receipt" hidden><h2 tabindex="-1">Demo order confirmed</h2><p id="reference"></p><p id="receipt-details"></p><p id="box-label"></p><p>This is a simulated receipt. No payment was taken.</p><div class="buttons"><button class="primary" id="arrived">My demo hub has arrived</button><button class="secondary" id="print">Print or save receipt</button><a class="secondary" href="account.html">Your account</a><a class="secondary" href="./">Product overview</a></div></section>
+      <section id="receipt" hidden><h2 tabindex="-1">Demo order confirmed</h2><p id="reference"></p><p id="receipt-details"></p><div class="receipt-label"><small>Demo box claim code</small><strong id="box-label"></strong></div><p>This is a simulated receipt. No payment was taken.</p><div class="buttons"><button class="primary" id="arrived">Claim your demo hub</button><button class="secondary" id="print">Print or save receipt</button><a class="secondary" href="account.html">Your account</a><a class="secondary" href="./">Product overview</a></div></section>
     </section>
     <aside class="summary" aria-labelledby="summary-title"><img src="assets/hub.webp" alt="OGP Hub enclosure"><h2 id="summary-title">Order summary</h2><p>OGP Hub base model</p>
       <dl><div><dt>Hub hardware</dt><dd id="hardware-cost"></dd></div><div><dt>Software (first month)</dt><dd id="subscription"></dd></div><div id="battery-line" hidden><dt>Battery controls (first month)</dt><dd>£2.99</dd></div><div id="ev-line" hidden><dt>EV charger controls (first month)</dt><dd>£2.99</dd></div><div><dt>Demo delivery</dt><dd>Included</dd></div><div class="total"><dt id="total-label">Demo total</dt><dd id="total"></dd></div></dl><p id="renewal"></p></aside>

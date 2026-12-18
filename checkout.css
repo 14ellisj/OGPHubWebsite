@@ -115,3 +115,30 @@ fieldset {border:0;padding:0;margin:1.8rem 0 0}
   .summary img {float:none;width:4rem;margin-bottom:1rem}
   .summary h2 {font-size:1.4rem}
 }
+
+@media screen {
+  .purchase-head h1,.account-body section h1 {font-family: var(--display); font-weight: 550}
+  .purchase-head {padding-bottom: 1.2rem; border-bottom: 1px solid var(--line)}
+  .purchase .steps {padding: clamp(1rem,2.7vw,2.2rem); background: #ffffff; border: 1px solid var(--line); border-radius: 12px}
+  .columns {gap: clamp(1.3rem,3.5vw,3.2rem)}
+  .purchase .primary {background: var(--ink)}
+  .purchase .primary:hover {background: #354c3e}
+  .summary {background: var(--ink); color: var(--canvas)}
+  .purchase .summary p {color: #c6d0c3}
+  .summary .total {border-color: #637167}
+  .summary .total dd {color: var(--lime)}
+}
+
+.receipt-label {
+  display: grid;
+  gap: .45rem;
+  margin-block: 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: .6rem;
+  background: var(--paper);
+}
+.receipt-label strong {font-family: ui-monospace, monospace; letter-spacing: .05em}
+@media (max-width: 440px) {
+  .address {grid-template-columns: 1fr; gap: 0}
+}
